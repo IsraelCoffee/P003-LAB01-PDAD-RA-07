@@ -1,6 +1,6 @@
-# Renomeando variaveis Moradores
+### Renomeando variaveis Moradores -----
 
-amostra_mor |> 
+amostra_paranoa_mor <- amostra_mor |> 
   
   # Filtrando para DF, paranoá e seus pares ----
   filter(
@@ -329,5 +329,193 @@ amostra_mor |>
         F05_2 == 99999 ~ "Não se aplica"
       ),
       levels = c("Sim", "Não", "Não sabe", "Não se aplica")
-    ),
     )
+    )
+#----
+### Renomeando variaveis Domicílios --------------------------------------------
+
+amostra_paranoa_dom <- amostra_dom |> 
+  
+  # Filtrando para DF, paranoá e seus pares ----
+  filter(
+    A01uf == 53,
+    localidade %in% c(5307, 5334, 5328, 5304, 5321)
+  ) |> 
+  
+  mutate(
+    # Renomeando localidade ----
+    localidade = factor(
+      case_when(
+        localidade == 5307 ~ "Paranoá", 
+        localidade == 5334 ~ "Arapoanga", 
+        localidade == 5328 ~ "Itapoã", 
+        localidade == 5304 ~ "Brazlândia", 
+        localidade == 5321 ~ "Riacho Fundo II"
+      ),
+      levels = c("Paranoá", "Arapoanga", "Itapoã", "Brazlândia", "Riacho Fundo II")
+    ),
+    
+    
+    # Composição domiciliar ----
+    arranjos = factor(
+      case_when(
+        arranjos == 1 ~ "Unipessoal",
+        arranjos == 2 ~ "Monoparental feminino",
+        arranjos == 3 ~ "Casal com 1 filho",
+        arranjos == 4 ~ "Casal com 2 filho",
+        arranjos == 5 ~ "Casal com 3 filhos ou mais",
+        arranjos == 6 ~ "Casal sem filhos",
+        arranjos == 7 ~ "Outro perfil"
+      ),
+      levels = c("Unipessoal", "Monoparental feminino", "Casal com 1 filho",
+                 "Casal com 2 filho", "Casal com 3 filhos ou mais",
+                 "Casal sem filhos", "Outro perfil")
+    ),
+    
+    # Moradores de 0 a 12 anos ----
+    tipo_domicilio = factor(
+      case_when(
+        B02 == 1 ~ "Casa",
+        B02 == 2 ~ "Apartamento",
+        B02 == 3 ~ "Cômodo"
+      ),
+      levels = c("Casa","Apartamento","Cômodo")
+    ),
+    
+    # Situação do domicílio ----
+    situacao_domicilio = factor(
+      case_when(
+        B03 == 1 ~ "Próprio, já pago (quitado)",
+        B03 == 2 ~ "Próprio, ainda pagando (em aquisição)",
+        B03 == 3 ~ "Alugado",
+        B03 == 4 ~ "Cedido pelo empregador",
+        B03 == 5 ~ "Cedido por outro",
+        B03 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Próprio, já pago (quitado)", "Próprio, ainda pagando (em aquisição)",
+        "Alugado", "Cedido pelo empregador", "Cedido por outro", "Não sabe")
+      ),
+    
+    # Possui escritura definitiva registrada em cartório ----
+    escritura_imovel = factor(
+      case_when(
+        B06 == 1     ~ "Sim",
+        B06 == 2     ~ "Não",
+        B06 == 88888 ~ "Não sabe",
+        B06 == 99999 ~ "Não se aplica"
+      ),
+      levels = c("Sim", "Não", "Não sabe", "Não se aplica")
+    ),
+    
+    # A rua de acesso principal asfaltada/pavimentada ------
+    asfalto_pavimento = factor(
+      case_when(
+        B17_1 == 1 ~ "Sim",
+        B17_1 == 2 ~ "Não",
+        B17_1 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # A rua tem calçada ----
+    calcada = factor(
+      case_when(
+        B17_2 == 1 ~ "Sim",
+        B17_2 == 2 ~ "Não",
+        B17_2 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Na rua existe bueiro ou boca de lobo? ----
+    bueiro = factor(
+      case_when(
+        B17_4 == 1 ~ "Sim",
+        B17_4 == 2 ~ "Não",
+        B17_4 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Existe descarte inadequado de lixo (entulho, jogado em local impróprio) ----
+    des_lixo = factor(
+      case_when(
+        B18_1 == 1 ~ "Sim",
+        B18_1 == 2 ~ "Não",
+        B18_1 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Existe esgoto a céu aberto ----
+    esgoto_aberto = factor(
+      case_when(
+        B18_2 == 1 ~ "Sim",
+        B18_2 == 2 ~ "Não",
+        B18_2 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Existem ruas que alagam ----
+    rua_alaga = factor(
+      case_when(
+        B18_3 == 1 ~ "Sim",
+        B18_3 == 2 ~ "Não",
+        B18_3 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Tem acesso à Rede Geral da CAESB/ Saneago de abastecimento de água? ----
+    abasteciamento_agua = factor(
+      case_when(
+        B13 == 1 ~ "Sim",
+        B13 == 2 ~ "Não",
+        B13 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Tem acesso à Rede Geral da CAESB/Saneago de coleta de esgoto? ----
+    coleta_esgoto = factor(
+      case_when(
+        B14 == 1 ~ "Sim",
+        B14 == 2 ~ "Não",
+        B14 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Tem acesso à Rede Geral da Neoenergia/Enel de energia elétrica? ----
+    acesso_energia = factor(
+      case_when(
+        B15 == 1 ~ "Sim",
+        B15 == 2 ~ "Não",
+        B15 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # O caminhão do serviço público de limpeza urbana (SLU) recolhe o lixo no seu domicílio/no seu condomínio? ----
+    recolhe_lixo = factor(
+      case_when(
+        B16 == 1 ~ "Sim",
+        B16 == 2 ~ "Não",
+        B16 == 88888 ~ "Não sabe"
+      ),
+      levels = c("Sim", "Não", "Não sabe")
+    ),
+    
+    # Acesso domiciliar à internet ----
+    dom_acesso_internet = factor(
+      case_when(
+        C05 == 1 ~ "Sim, próprio",
+        C05 == 2 ~ "Sim, compartilhado com outro(s) domicílio(s)",
+        C05 == 3 ~ "Não",
+        C05 == 8888 ~ "Não sabe"
+      ),
+      levels = c("Sim, próprio", "Sim, compartilhado com outro(s) domicílio(s)",
+                 "Não", "Não sabe")
+    )
+  )
