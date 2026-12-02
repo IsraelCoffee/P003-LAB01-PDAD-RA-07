@@ -156,8 +156,6 @@ amostra_paranoa_dom |>
 
 # Nível de instrução ----
 
-# Nível de instrução ----
-
 amostra_paranoa_mor |> 
   mutate(
     nivel_instrucao = factor(
@@ -364,6 +362,12 @@ amostra_paranoa_mor |>
 
 ## RENDIMENTO ------------------------------------------------------------------
 
+# Lembrete a mim mesmo ----
+# Problenas a resolver: 
+# 1° Explorar essas bases
+# 2° a fazer depois de explorar
+
+
 # Renda individual ----
 # Resultado estranho
 #amostra_mor |> 
@@ -532,14 +536,16 @@ amostra_paranoa_dom |>
         B03 == 2 ~ "Próprio, ainda pagando (em aquisição)",
         B03 == 3 ~ "Alugado",
         B03 == 4 ~ "Cedido pelo empregador",
-        B03 == 5 ~ "Cedido por outro"
+        B03 == 5 ~ "Cedido por outro",
+        B03 == 88888 ~ "Não sabe"
       ),
       levels = c(
         "Próprio, já pago (quitado)",
         "Próprio, ainda pagando (em aquisição)",
         "Alugado",
         "Cedido pelo empregador",
-        "Cedido por outro"
+        "Cedido por outro",
+        "Não sabe"
     ))
   ) |> 
   group_by(situacao_domicilio) |> 
